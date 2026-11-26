@@ -130,3 +130,37 @@ downloading) and disconnecting on failure would fix both.
 Both `TagsetDataItem`s (`module/tags` and `module/annotate/annotationpanel`) apply `.limit(3)` before `.sorted(...)`, so the summary shows the first
 three root tags in insertion order, sorted among themselves, rather than the first three alphabetically. A tagset with root tags Z, Y, X, A shows
 "X, Y, Z..." instead of "A, X, Y...". Sorting before limiting fixes it.
+
+## GitLab database diagnostics — warnings shown by GitLab's database diagnostics page
+
+### Cover autovacuum tuning in the Docker README's multi-user steps
+
+Omnibus runs autovacuum with `autovacuum_vacuum_cost_delay` at 20ms and `autovacuum_vacuum_cost_limit` at PostgreSQL's 200, so it vacuums at roughly a
+tenth of stock PostgreSQL's speed, and the limit is shared between all running workers. That's fine for a single-user Standalone instance, but on a busy
+multi-user one autovacuum can fall behind. The "Multi-User" section of `docker/README.md` should gain a step adding
+`postgresql['autovacuum_vacuum_cost_limit'] = "2000"` to `gitlab.rb`, with a `CHANGELOG.md` entry under "Docker (Standalone)" pointing deployments that
+have already gone through those steps at it. Single-user defaults should stay as they are, as `bootstrap.sh` deliberately follows GitLab's
+memory-constrained recommendations.
+
+`autovacuum_work_mem` could be mentioned in the same step as optional for larger instances. Unset, it inherits `maintenance_work_mem` (16 MB under
+Omnibus), which is fine at the 6 GB minimum but small for large tables. Omnibus has no `gitlab.rb` setting for it, so it can only be set with
+`ALTER SYSTEM`, and any advice should be sized to the RAM given to Docker rather than be a fixed number.
+
+### Warn at startup when the database's collation versions don't match glibc
+
+The PostgreSQL data lives in the `$GITLAB_HOME` volume, but glibc comes from GitLab's base image. When GitLab moves that image to a newer Ubuntu
+release, an existing Standalone install picks up a new glibc just by pulling our next image, and text indexes built under the old sort rules can go
+silently corrupt (see GitLab's `doc/administration/postgresql/upgrading_os.md`).
+
+`bootstrap.sh` should compare `collversion` with `pg_collation_actual_version(oid)` via `gitlab-psql` once GitLab is up, and print a warning pointing at
+the changelog on a mismatch, like it already does for the changelog notice. It should only warn, not reindex: a reindex can take a long time and fails on
+any duplicate keys that got past a corrupt unique index, so it needs a person. Skip the `default` collation, whose `collversion` is always empty; the
+database-level version is `pg_database.datcollversion`, compared against `pg_database_collation_actual_version(oid)`.
+
+### Check for a glibc change when bumping the base image
+
+Whenever the `FROM` line in `docker/Dockerfile` changes, compare `ldd --version` between the old and new `gitlab/gitlab-ee` tags (e.g.
+`docker run --rm --entrypoint ldd <image> --version`). If glibc changed, add a `CHANGELOG.md` entry under "Docker (Standalone)" with the steps: rebuild
+the indexes (`REINDEX DATABASE gitlabhq_production`, or `CONCURRENTLY` while running), then `ALTER DATABASE gitlabhq_production REFRESH COLLATION VERSION`
+and `ALTER COLLATION "<name>" REFRESH VERSION` for each mismatched collation, since the former doesn't cover the latter. Where to record this as a step
+of the image's release process is still open: a release checklist, if there is one, or a comment beside the `FROM` line.
