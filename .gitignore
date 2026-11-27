@@ -28,3 +28,6 @@ tmp
 
 # Group/project signup-token transaction log
 group_project_signup_token*.*
+
+# Vaadin theme CSS (automatically regenerated)
+src/main/webapp/VAADIN/themes/catma/styles.css
