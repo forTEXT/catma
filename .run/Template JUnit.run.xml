@@ -6,7 +6,7 @@
     <option name="MAIN_CLASS_NAME" value="" />
     <option name="METHOD_NAME" value="" />
     <option name="TEST_OBJECT" value="class" />
-    <option name="VM_PARAMETERS" value="-ea -Dprop=src/main/webapp/catma_local-dev.properties" />
+    <option name="VM_PARAMETERS" value="-ea -Dprop=src/main/webapp/catma_local_dev.properties" />
     <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
     <method v="2">
       <option name="Make" enabled="true" />

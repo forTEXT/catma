@@ -35,7 +35,7 @@ mvn package -Dgwt.compiler.skip=true
 mvn jetty:run
 
 # Run against an alternative properties file (see "Configuration" below)
-mvn -Dprop=catma_local-dev.properties package jetty:run
+mvn -Dprop=catma_local_dev.properties jetty:run
 
 # Tests — the self-contained ones only; the GitLab-backed ones are tagged "gitlab" and excluded by default
 mvn test
@@ -43,7 +43,7 @@ mvn test -Dtest=TagsetDefinitionTest
 mvn test -Dtest=AuthServiceTest#methodName
 
 # Also run the GitLab-backed tests, against the dev GitLab the properties file points at
-mvn test -Pgitlab-tests -Dprop=catma_local-dev.properties
+mvn test -Pgitlab-tests -Dprop=catma_local_dev.properties
 ```
 
 `mvn dependency:tree` / `dependency:analyze` are used often here — the POM contains many deliberate version pins and exclusions (Jersey, Tika,
@@ -80,7 +80,7 @@ template is `src/main/resources/catma.properties`.
 
 - The file is selected by the **`prop` system property**, defaulting to `catma.properties`.
 - For the web app, `PropertiesInitializerServlet` resolves it against the **servlet context real path**, so the file must sit in the deployed webapp
-  root (`src/main/webapp/` for `mvn jetty:run`, `target/catma-x.x-SNAPSHOT/` for an exploded artifact).
+  root (`src/main/webapp/` for `mvn jetty:run`).
 - For tests, `de.catma.PropertiesHelper.load()` resolves it relative to the **working directory**.
 - Concrete `*.properties` files are gitignored and `.aiignore`d — never commit one, and don't expect to find real values in the repo.
 - `SQLITE_DB_BASE_PATH` must contain a copy of `src/main/resources/catma.db` or the app won't start.

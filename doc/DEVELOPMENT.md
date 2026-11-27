@@ -4,8 +4,7 @@ These are instructions for setting up a development environment to work on the C
 
 ## Prerequisites
 
-- JDK 21 – use it to run Jetty as well. Both `mvn jetty:run` and the IDEA setup below use Jetty 12.0.16, which fails to start CATMA on Java 25 or later
-  ("Unable to parse class") because some of CATMA's libraries contain classes compiled for Java 25 that it can't read.
+- JDK 21 – use it to run Jetty as well.
 - Maven
 - A self-managed GitLab server, with full administrator access and that is dedicated to CATMA (for example, using GitLab's Docker image – refer to the
   [self-hosting instructions](SELF-HOSTING.md))
@@ -13,7 +12,7 @@ These are instructions for setting up a development environment to work on the C
 ## Installation & Setup
 
 This repository contains a `catma.iml` project file for [IntelliJ IDEA](https://www.jetbrains.com/idea/), its usage of course being optional. Similarly, the
-`.run` directory contains run configurations for IDEA's Jetty and Maven plugins, among others. These should help with getting set up if you use IDEA.
+`.run` directory contains run configurations for IDEA's Maven plugin, among others. These should help with getting set up if you use IDEA.
 
 Contributors have also used [Eclipse IDE](https://eclipseide.org/) in the past, and nowadays there are many options to choose from as far as IDEs go. The
 aforementioned IDEs have good support for the frameworks used in CATMA.
@@ -23,20 +22,10 @@ You can skip the next section if you don't use IDEA – the later instructions a
 ### IntelliJ IDEA
 
 If you use IDEA, there are a few additional points worth noting:
-- You'll also need the GWT plugin, though you should automatically be prompted to install it.
-- Unfortunately, IDEA's GWT plugin has been [neglected](https://youtrack.jetbrains.com/projects/IDEA/issues/IDEA-379830/Move-GWT-to-obsolete-plugins) and become
-  increasingly unreliable. Without going into too much detail, an unfortunate consequence of this (and some other decisions that JetBrains made) is that IDEA
-  "forgets" where in the web app artifact the GWT output should go whenever the Maven project is reloaded. See
-  [this screenshot](screenshots/intellij-idea-project-structure-artifacts-config.png) for how to configure the artifact in the *Project Structure* settings.
-- Unfortunately, IDEA's Jetty plugin has also been neglected and
-  [isn't working properly with Jetty versions >12.0.16](https://youtrack.jetbrains.com/issue/IDEA-369022/Jetty-12-EE10-deployment-broken-starting-with-12.0.17).
-- The included run configurations assume that a `catma_local-dev.properties` file (copy the [template file](../src/main/resources/catma.properties) and
-  configure as needed) exists at a particular location:
-  - For the Jetty run configurations: where the built web app artifacts end up (typically `target/catma-x.x-SNAPSHOT/`).
-  - For the Maven run configurations: in `src/main/webapp/`.
-  - Also note that you need to copy the [SQLite DB](../src/main/resources/catma.db) to the `SQLITE_DB_BASE_PATH` in your properties file, otherwise CATMA won't
-    start.
-  - See below for further details about the settings that need to be changed in the properties file.
+- The included jetty:run configurations assume that a `catma_local_dev.properties` or `catma_local_live.properties` file exists in `src/main/webapp/` (copy the
+  [template file](../src/main/resources/catma.properties) and configure as needed)
+- You need to copy the [SQLite DB](../src/main/resources/catma.db) to the `SQLITE_DB_BASE_PATH` set in your properties file, otherwise CATMA won't start.
+- See below for further details about the settings that need to be changed in the properties file.
 
 ### Forked Dependencies
 
@@ -63,7 +52,7 @@ A number of tests exercise interactions with the GitLab server (setting up data,
 **excluded by default**, because they are slow and need a properties file pointing at a GitLab server that you can freely create and delete data on. To include
 them, activate the `gitlab-tests` profile and name your properties file:
 ```
-mvn test -Pgitlab-tests -Dprop=catma_local-dev.properties
+mvn test -Pgitlab-tests -Dprop=catma_local_dev.properties
 ```
 
 ```
@@ -80,11 +69,11 @@ mvn clean compile package
 
 mkdir -p temp db repo/git repo/git_api
 cp src/main/resources/catma.db db/
-cp src/main/resources/catma.properties src/main/webapp/
+cp src/main/resources/catma.properties src/main/webapp/catma_local_dev.properties
 ```
 
-Before you can start CATMA, you will need to change some settings in the `catma.properties` file that you copied above. At a minimum, you should set the
-following (adjust for your environment):
+Before you can start CATMA, you will need to change some settings in the `catma_local_dev.properties` file that you created above. At a minimum, you should set
+the following (adjust for your environment):
 ```
 BASE_URL=http://localhost:8080/
 TEMP_DIR=/your/path/to/catma/temp
@@ -100,7 +89,7 @@ API_HMAC_SECRET=your-long-and-random-secret
 ```
 
 Finally, you can simply run the following to start the Jetty server:
-`mvn jetty:run`
+`mvn jetty:run -Dprop=catma_local_dev.properties`
 
 #### The GitLab OAuth Application
 

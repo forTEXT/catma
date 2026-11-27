@@ -8,15 +8,4 @@
       <excludeFolder url="file://$MODULE_DIR$/temp" />
     </content>
   </component>
-  <component name="FacetManager">
-    <facet type="gwt" name="GWT">
-      <configuration>
-        <setting name="compilerMaxHeapSize" value="1024" />
-        <setting name="gwtScriptOutputStyle" value="DETAILED" />
-        <setting name="gwtSdkUrl" value="file://$MAVEN_REPOSITORY$/com/vaadin/vaadin-client/8.14.3" />
-        <setting name="gwtSdkType" value="Vaadin-Maven" />
-        <setting name="webFacet" value="Web" />
-      </configuration>
-    </facet>
-  </component>
 </module>

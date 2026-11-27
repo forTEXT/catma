@@ -2,7 +2,6 @@
 .idea
 .settings
 build
-catma_base
 db
 out
 repo
