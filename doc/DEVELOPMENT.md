@@ -4,7 +4,7 @@ These are instructions for setting up a development environment to work on the C
 
 ## Prerequisites
 
-- JDK 21 – use it to run Jetty as well.
+- JDK 25
 - Maven
 - A self-managed GitLab server, with full administrator access and that is dedicated to CATMA (for example, using GitLab's Docker image – refer to the
   [self-hosting instructions](SELF-HOSTING.md))
@@ -56,7 +56,7 @@ mvn test -Pgitlab-tests -Dprop=catma_local_dev.properties
 ```
 
 ```
-apt update && apt install openjdk-21-jdk maven git curl
+apt update && apt install openjdk-25-jdk maven git curl
 
 curl -L https://github.com/forTEXT/serverside-elements/releases/download/0.2.3-CATMA/elements-0.2.3-CATMA.jar -o elements-0.2.3-CATMA.jar
 curl -L https://github.com/forTEXT/serverside-elements/raw/refs/tags/0.2.3-CATMA/elements/pom.xml -o elements-0.2.3-CATMA.pom.xml

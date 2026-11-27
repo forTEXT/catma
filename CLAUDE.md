@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 CATMA (Computer Assisted Text Markup and Analysis) — a web application for text annotation and analysis. It is a **single Maven WAR module**
-(`de.catma:catma`, Java 21) built on **Vaadin 8** (server-side UI + a GWT widgetset for custom client widgets), packaged for a servlet container
+(`de.catma:catma`, Java 25) built on **Vaadin 8** (server-side UI + a GWT widgetset for custom client widgets), packaged for a servlet container
 (Jetty).
 
 CATMA has **no database of its own for project data**: a self-managed **GitLab server is the backend**. Projects, documents, annotations and tagsets
@@ -13,7 +13,7 @@ live in Git repositories on GitLab; SQLite is used only for a small amount of au
 
 ## Prerequisites & one-time setup
 
-- JDK 21, Maven.
+- JDK 25, Maven.
 - A dedicated self-managed GitLab server with admin access, plus an instance-wide OAuth application registered on it (see `doc/SELF-HOSTING.md`). Not
   needed to compile, but needed to run or to execute the GitLab-backed tests.
 - **A forked dependency must be installed into the local Maven repo or the build will fail** (`org.vaadin:elements 0.2.3-CATMA`). Download URL and the
@@ -47,7 +47,7 @@ mvn test -Pgitlab-tests -Dprop=catma_local_dev.properties
 ```
 
 `mvn dependency:tree` / `dependency:analyze` are used often here — the POM contains many deliberate version pins and exclusions (Jersey, Tika,
-commons-logging, xalan, activation), and `maven-enforcer-plugin` bans several artifacts. Read the comments in `pom.xml` before changing a dependency.
+commons-logging, activation), and `maven-enforcer-plugin` bans several artifacts. Read the comments in `pom.xml` before changing a dependency.
 
 **Maven behind a proxy (e.g. a sandboxed shell):** Maven ignores `HTTP(S)_PROXY` environment variables, so downloads fail with "Could not transfer
 artifact" even though `curl` works. Generate a settings file from the variable in `$TMPDIR` and pass it with `-s` (which replaces

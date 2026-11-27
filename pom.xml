@@ -23,11 +23,11 @@
 
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-		<maven.compiler.source>21</maven.compiler.source>
-		<maven.compiler.target>21</maven.compiler.target>
-		<maven.compiler.release>21</maven.compiler.release>
+		<maven.compiler.source>25</maven.compiler.source>
+		<maven.compiler.target>25</maven.compiler.target>
+		<maven.compiler.release>25</maven.compiler.release>
 
-		<jetty.plugin.version>12.0.16</jetty.plugin.version>
+		<jetty.plugin.version>12.0.40</jetty.plugin.version>
 		
 		<jersey.version>2.48</jersey.version>
 
@@ -544,7 +544,7 @@
 							<goal>update-theme</goal>
 							<goal>update-widgetset</goal>
 							<goal>compile</goal>
-							<!-- Comment out compile-theme goal to use on-the-fly theme compilation -->
+							<!-- Comment out compile-theme goal to use on-the-fly theme compilation (requires productionMode=false) -->
 							<goal>compile-theme</goal>
 						</goals>
 					</execution>
@@ -585,14 +585,6 @@
 						<groupId>org.eclipse.jetty.ee8.websocket</groupId>
 						<artifactId>jetty-ee8-websocket-javax-server</artifactId>
 						<version>${jetty.plugin.version}</version>
-					</dependency>
-					<!-- The plugin pulls in xalan 2.7.3, whose POM omits its serializer dependency (https://issues.apache.org/jira/browse/XALANJ-2649).
-						 Supplying it here keeps xalan out of the WAR, where the JDK's built-in XSLT implementation is used instead.
-					 -->
-					<dependency>
-						<groupId>xalan</groupId>
-						<artifactId>serializer</artifactId>
-						<version>2.7.3</version>
 					</dependency>
 				</dependencies>
 			</plugin>

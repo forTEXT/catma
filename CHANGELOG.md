@@ -4,6 +4,12 @@ Notable changes to CATMA, and the steps needed to update an existing installatio
 [self-hosted](doc/SELF-HOSTING.md) installations and for [CATMA Standalone](docker/README.md) (the Docker image). Read the section for your scenario before
 updating, and apply the steps for every version between the one you are running and the one you are updating to.
 
+## 7.4.1
+
+### General
+
+- CATMA now requires Java 25 or later, with Jetty 12.0.22 or later.
+
 ## 7.4.0
 
 ### General
