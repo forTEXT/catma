@@ -1,1 +1,4 @@
-src/main/webapp/VAADIN/themes/catma/addons.scss  text eol=lf
+* text=auto eol=lf
+
+# Test inputs must stay byte-identical: some tests detect their line-ending type
+testdocs/** -text
